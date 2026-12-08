@@ -133,6 +133,9 @@ require("lazy").setup({
       vim.lsp.config("ts_ls", {
         filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
         capabilities = capabilities,
+        settings = {
+          diagnostics = {ignoredCodes = {6133, 6192, 6196, 6198}},
+        },
         cmd = { "typescript-language-server", "--stdio" },
       })
 
@@ -215,6 +218,7 @@ require("lazy").setup({
           vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
           vim.keymap.set("n", "gh", vim.lsp.buf.hover, opts)
           vim.keymap.set("n", "gm", vim.diagnostic.open_float, opts)
+          vim.keymap.set("n", "grr", require("telescope.builtin").lsp_references, opts)
           vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, opts)
         end,
       })
@@ -575,9 +579,10 @@ require("lazy").setup({
   {
     "folke/todo-comments.nvim",
     dependencies = { "nvim-lua/plenary.nvim" },
-    opts = { signs = false }
+    opts         = { signs = false }
   },
-  { "numToStr/Comment.nvim", event = "VeryLazy" },
-  { "folke/lazydev.nvim", ft = "lua", opts = {} },
+  { "folke/lazydev.nvim",     ft = "lua",         opts = {} },
+  { "numToStr/Comment.nvim",  event = "VeryLazy", opts = {} },
+  { "echasnovski/mini.align", version = "*",      opts = {} }
 })
 require("commands")

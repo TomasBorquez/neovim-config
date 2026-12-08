@@ -40,6 +40,7 @@
 - [x] Add spelling keybinds
 - [ ] Make <Leader>m go to first critical diagnostic, else to next warning, else to next
       spell error and keep `:messages` quiet
+- [ ] Remove the TODO comment plugin and make my own
 - [ ] Harpoon should be disabled when on terminal
 - [ ] Rename repo to `dotfiles` and add all config files
 
@@ -73,3 +74,4 @@
 - [x] `zg` add to dictionary
 - [x] `zug` undo
 - [ ] `grr` get references
+- [ ] `ga` to align
